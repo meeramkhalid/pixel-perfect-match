@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Invitation architecture
+- Keep the invitation as one scrolling experience at the index route with section navigation and a React-state envelope gate, because opening and reading should feel like a single physical invitation.
+- Define stationery styling and script typography in the global design system and keep decorative assets as CDN pointers, because the invitation needs consistent, lightweight presentation.
+- Keep unsupplied wedding information visibly bracketed and the foundation phase presentation-only; add functional countdown, RSVP, and sharing only in their requested phase.
