@@ -32,4 +32,5 @@ use the editor.
 ## Invitation architecture
 - Keep the invitation as one scrolling experience at the index route with section navigation and a React-state envelope gate, because opening and reading should feel like a single physical invitation.
 - Define stationery styling and script typography in the global design system and keep decorative assets as CDN pointers, because the invitation needs consistent, lightweight presentation.
+- Keep layered envelope artwork in its own component with transform-based CSS choreography and reduced-motion support, because the opening must remain lightweight, replayable, and accessible without video loading.
 - Keep unsupplied wedding information visibly bracketed and the foundation phase presentation-only; add functional countdown, RSVP, and sharing only in their requested phase.

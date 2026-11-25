@@ -3,15 +3,16 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, CalendarDays, Clock3, Heart, MapPin, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
+import { WeddingEnvelope } from "@/components/wedding-envelope";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Anaya & Hassan — A Celebration of Two Families" },
-      { name: "description", content: "You are warmly invited to celebrate the wedding of Anaya Khalid and Muhammad Hassan. Open a personalised Pakistani wedding invitation." },
-      { property: "og:title", content: "Anaya & Hassan — You're Invited" },
-      { property: "og:description", content: "With love and joy, a celebration of two families. The wedding invitation of Anaya Khalid and Muhammad Hassan." },
+      { title: "Hassan & Anaya — A Celebration of Two Families" },
+      { name: "description", content: "You are warmly invited to celebrate the wedding of Muhammad Hassan and Anaya Khalid. Open a personalised Pakistani wedding invitation." },
+      { property: "og:title", content: "Hassan & Anaya — You're Invited" },
+      { property: "og:description", content: "With love and joy, a celebration of two families. The wedding invitation of Muhammad Hassan and Anaya Khalid." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -33,7 +34,13 @@ function Index() {
     if (opening) return;
     setOpening(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = setTimeout(() => { setOpened(true); setOpening(false); window.scrollTo(0, 0); }, reduced ? 0 : 1100);
+    timer.current = setTimeout(() => { setOpened(true); setOpening(false); window.scrollTo(0, 0); }, reduced ? 0 : 3400);
+  }
+  function replayInvitation() {
+    setOpened(false);
+    setOpening(false);
+    setActive("invitation");
+    window.scrollTo(0, 0);
   }
   function goTo(id: string) {
     setActive(id);
@@ -44,17 +51,12 @@ function Index() {
       <img className="stationery-art" src={stationery.url} alt="" />
       <div className="opening-inner">
         <div className="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <p className="eyebrow text-muted-foreground">Together with our families</p>
-        <h1>Anaya <span>&</span> Hassan</h1>
-        <p className="opening-subtitle">A celebration of two families</p>
+        <p className="eyebrow text-muted-foreground">A celebration of two families</p>
+        <h1>Hassan <span>&</span> Anaya</h1>
+        <p className="opening-subtitle">You are cordially invited</p>
         <WeddingOrnament />
-        <div className="envelope-wrap">
-          <div className="envelope-body"><div className="envelope-liner" /></div>
-          <div className="envelope-left" /><div className="envelope-right" />
-          <div className="envelope-bottom" /><div className="envelope-flap" />
-          <Button variant="seal" onClick={openInvitation} disabled={opening} aria-label="Open the wedding invitation">A&H</Button>
-          <span className="envelope-monogram">With love, for you</span>
-        </div>
+        <WeddingEnvelope opening={opening} onOpen={openInvitation} />
+        <p className="awaiting-message" aria-live="polite">{opening ? "A beautiful beginning…" : "A special invitation awaits you"}</p>
         <Button variant="invitation" onClick={openInvitation} disabled={opening}>
           {opening ? "With love…" : "Open your invitation"}<ArrowRight />
         </Button>
@@ -65,11 +67,11 @@ function Index() {
   return (
     <div className="invitation-page" ref={invitationRef} tabIndex={-1}>
       <header className="wedding-nav">
-        <span className="nav-monogram">A&H</span>
+        <span className="nav-monogram">H&A</span>
         <nav className="nav-links" aria-label="Wedding invitation">
           {[["invitation", "Invitation"], ["baraat", "Baraat"], ["walima", "Walima"], ["rsvp", "RSVP"]].map(([id, label]) => id && <Button key={id} variant="stationery" aria-current={active === id ? "true" : undefined} onClick={() => goTo(id)}>{label}</Button>)}
         </nav>
-        <Button className="hidden sm:inline-flex" variant="stationery" size="icon" aria-label="Return to envelope" title="Return to envelope" onClick={() => { setOpened(false); setActive("invitation"); window.scrollTo(0, 0); }}><RotateCcw /></Button>
+        <Button variant="stationery" size="icon" aria-label="Replay invitation animation" title="Replay invitation animation" onClick={replayInvitation}><RotateCcw /></Button>
       </header>
       <main>
         <section id="invitation" className="invitation-hero">
@@ -81,9 +83,9 @@ function Index() {
             <WeddingOrnament />
             <p className="urdu" lang="ur" dir="rtl">دعوتِ شادی</p>
             <p className="invitation-intro">Together with our families,<br />we joyfully invite you to celebrate<br />the wedding of</p>
-            <h1 className="couple-name">Anaya Khalid</h1>
+            <h1 className="couple-name">Muhammad Hassan</h1>
             <div className="couple-ampersand">&</div>
-            <h2 className="couple-name">Muhammad Hassan</h2>
+            <h2 className="couple-name">Anaya Khalid</h2>
             <p className="celebration-caption">A celebration of two families</p>
             <WeddingOrnament />
             <p className="date-placeholder">[Wedding date to be confirmed]</p>
@@ -109,9 +111,9 @@ function Index() {
       <footer className="wedding-footer">
         <Heart className="mx-auto size-4 text-gold" strokeWidth={1} />
         <h2>With love & gratitude</h2>
-        <p>Anaya & Hassan</p>
+        <p>Hassan & Anaya</p>
         <p className="eyebrow">A celebration of two families</p>
-        <Button variant="stationery" onClick={() => { setOpened(false); setActive("invitation"); window.scrollTo(0, 0); }}><RotateCcw />Return to envelope</Button>
+        <Button variant="stationery" onClick={replayInvitation}><RotateCcw />Replay invitation animation</Button>
       </footer>
     </div>
   );
