@@ -10,6 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         invitation: "invitation-button",
+        event: "event-button",
         stationery: "stationery-button",
         seal: "seal-button",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",

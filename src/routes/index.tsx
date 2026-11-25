@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, CalendarDays, Clock3, Heart, MapPin, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, Heart, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { WeddingEnvelope } from "@/components/wedding-envelope";
+import { WeddingEvents } from "@/components/wedding-events";
+import { initialEvents } from "@/lib/wedding-events";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -24,11 +26,19 @@ function Index() {
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
   const [active, setActive] = useState("invitation");
+  const [events, setEvents] = useState(initialEvents);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const invitationRef = useRef<HTMLDivElement>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   useEffect(() => {
-    if (opened) invitationRef.current?.focus({ preventScroll: true });
+    if (opened) {
+      invitationRef.current?.focus({ preventScroll: true });
+      const id = window.location.hash.slice(1);
+      if (id === "baraat" || id === "walima") {
+        setActive(id);
+        document.getElementById(id)?.scrollIntoView();
+      }
+    }
   }, [opened]);
   function openInvitation() {
     if (opening) return;
@@ -92,15 +102,7 @@ function Index() {
             <Button variant="stationery" size="icon" className="scroll-cue" aria-label="View the wedding celebrations" onClick={() => goTo("celebrations")}><ArrowDown strokeWidth={1} /></Button>
           </div>
         </section>
-        <div id="celebrations" className="event-heading">
-          <p className="eyebrow text-gold">Two occasions. One beautiful beginning.</p>
-          <h2>The Celebrations</h2>
-          <WeddingOrnament />
-        </div>
-        <div className="event-band">
-          <EventSection event="Baraat" urdu="بارات" subtitle="An evening of love & togetherness" />
-          <EventSection event="Walima" urdu="ولیمہ" subtitle="A gathering of joy & blessings" />
-        </div>
+        <WeddingEvents events={events} onChange={updated => setEvents(current => current.map(event => event.id === updated.id ? updated : event))} />
         <section id="rsvp" className="rsvp-foundation">
           <WeddingOrnament />
           <h2>We’d love to have you with us</h2>
@@ -119,20 +121,3 @@ function Index() {
   );
 }
 
-function EventSection({ event, urdu, subtitle }: { event: string; urdu: string; subtitle: string }) {
-  const id = event.toLowerCase();
-  return (
-    <section id={id} className={`event-section event-${id}`} aria-labelledby={`${id}-title`}>
-      <WeddingOrnament />
-      <p className="urdu" lang="ur" dir="rtl">{urdu}</p>
-      <h3 id={`${id}-title`}>{event}</h3>
-      <p className="event-subtitle">{subtitle}</p>
-      <div className="event-details">
-        <div className="event-detail"><CalendarDays />[Date to be confirmed]</div>
-        <div className="event-detail"><Clock3 />[Time to be confirmed]</div>
-        <div className="event-detail"><MapPin />[Venue to be confirmed]</div>
-      </div>
-      <p className="event-address">[Venue address to be added]</p>
-    </section>
-  );
-}

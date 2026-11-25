@@ -33,4 +33,5 @@ use the editor.
 - Keep the invitation as one scrolling experience at the index route with section navigation and a React-state envelope gate, because opening and reading should feel like a single physical invitation.
 - Define stationery styling and script typography in the global design system and keep decorative assets as CDN pointers, because the invitation needs consistent, lightweight presentation.
 - Keep layered envelope artwork in its own component with transform-based CSS choreography and reduced-motion support, because the opening must remain lightweight, replayable, and accessible without video loading.
-- Keep unsupplied wedding information visibly bracketed and the foundation phase presentation-only; add functional countdown, RSVP, and sharing only in their requested phase.
+- Keep event details in React state for preview-only edits, with bracketed empty values, and derive countdown/directions/share links through browser-safe pure helpers; permanent storage requires a separately requested authenticated editing flow.
+- Interpret event starting times in Asia/Karachi and select the earliest strictly future configured event, because guests need a consistent Pakistan-time countdown.
