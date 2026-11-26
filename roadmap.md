@@ -1,5 +1,9 @@
 # Wedding invitation foundation
 
+- [ ] Replace the rose placement with delicate reference-inspired corner flowers.
+- [ ] Make the envelope look like tactile folded paper and coordinate the invitation interior.
+- [ ] Verify the updated opening and invitation on mobile and desktop.
+
 - [x] Remove border crossing the emerging card while preserving the opening choreography.
 - [x] Refine opening backdrop, lifelike overlapping flowers, floral wax seal, and remove extra opening text.
 - [x] Verify the refined opening on desktop and mobile.
