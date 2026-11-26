@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
+import flowers from "@/assets/real-wedding-flowers.webp.asset.json";
+import floralSeal from "@/assets/floral-wax-seal.webp.asset.json";
 
 function EnvelopeFiligree() {
   return (
@@ -38,11 +40,12 @@ export function WeddingEnvelope({ opening, onOpen }: { opening: boolean; onOpen:
         <div className="envelope-bottom" />
         <div className="envelope-flap"><div className="flap-ornament"><WeddingOrnament /></div></div>
         <EnvelopeFiligree />
-        <span className="envelope-monogram">With love, Hassan & Anaya</span>
         <Button variant="invitation" className="envelope-tap" onClick={onOpen} disabled={opening} aria-label="Open the wedding invitation">
-          <span className="wax-seal"><span className="seal-rosette" /><span className="seal-initials">A & H</span><span className="seal-leaf">❦</span></span>
+          <span className="wax-seal"><img src={floralSeal.url} alt="" className="floral-seal-art" /></span>
         </Button>
       </div>
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-top" alt="" />
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-bottom" alt="" />
     </div>
   );
 }

@@ -98,6 +98,8 @@
   --paper-grain: repeating-linear-gradient(17deg, transparent 0 2px, oklch(0.6 0.04 85 / .035) 2px 3px);
   --gold-shimmer: linear-gradient(110deg, transparent 20%, oklch(0.99 0.025 90 / .65) 47%, transparent 70%);
   --wax-shadow: 0 6px 12px oklch(0.3 0.04 70 / .23), inset 0 0 0 3px var(--foil-dark), inset 0 0 0 5px var(--foil-light), inset 0 0 12px var(--foil-dark);
+  --floral-shadow: drop-shadow(3px 7px 5px oklch(0.32 0.025 55 / .24));
+  --seal-relief-shadow: drop-shadow(1px 4px 2px oklch(0.32 0.025 55 / .35));
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -187,15 +189,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .arabic { font-family: "Amiri", serif; font-size: 31px; line-height: 1.8; color: var(--gold); }
 .urdu { font-family: "Noto Nastaliq Urdu", serif; line-height: 2.4; font-size: 17px; }
 .opening { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 35px 24px; }
+.opening-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .stationery-art { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: fill; pointer-events: none; }
 .opening-inner { position: relative; width: 100%; max-width: 750px; z-index: 1; }
 .opening .arabic { margin-bottom: 12px; }
 .opening h1 { font-family: var(--font-display); font-size: 68px; font-weight: 400; line-height: 1.1; margin: 12px 0; }
 .opening h1 span { font-style: italic; color: var(--gold); }
 .opening-subtitle { font-family: var(--font-display); font-size: 24px; font-style: italic; color: var(--muted-foreground); margin: 14px 0 18px; }
-.envelope-stage { position: relative; margin: 42px auto 26px; padding: 14px 0; width: min(100%, 530px); }
-.envelope-stage::before { content: ""; position: absolute; inset: -19px -24px; border: 1px solid var(--border); border-radius: 48% 48% 3px 3px / 42% 42% 3px 3px; pointer-events: none; }
-.envelope-stage::after { content: "❦"; position: absolute; top: -39px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 28px; pointer-events: none; }
+.envelope-stage { position: relative; margin: 130px auto 105px; padding: 14px 0; width: min(100%, 530px); }
+.envelope-flowers { position: absolute; width: 310px; height: auto; pointer-events: none; z-index: 9; filter: var(--floral-shadow); transition: opacity .6s, transform 1.2s; }
+.envelope-flowers-top { top: -175px; left: -125px; transform: rotate(-18deg); }
+.envelope-flowers-bottom { bottom: -185px; right: -120px; transform: rotate(162deg); width: 280px; }
+.opening.is-opening .envelope-flowers { opacity: 0; }
 .envelope-wrap { position: relative; width: 480px; max-width: 96%; aspect-ratio: 1.58; margin: 0 auto; perspective: 1400px; }
 .envelope-body { position: absolute; inset: 0; border: 1px solid var(--border); background: var(--paper-grain), var(--envelope); box-shadow: var(--shadow-stationery); border-radius: 3px; }
 .envelope-liner { position: absolute; inset: 10px; border: 1px solid var(--gold); opacity: .35; background-image: repeating-linear-gradient(45deg, transparent 0 12px, var(--border) 12px 13px), repeating-linear-gradient(-45deg, transparent 0 12px, var(--border) 12px 13px); }
@@ -213,7 +218,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .envelope-tap.invitation-button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; padding: 0; z-index: 7; box-shadow: none; border-radius: 3px; }
 .envelope-tap.invitation-button:hover { background: transparent; }
 .envelope-tap.invitation-button:disabled { opacity: 1; }
-.wax-seal { position: absolute; top: 49%; left: 50%; transform: translate(-50%,-50%); height: 82px; width: 82px; border-radius: 48% 51% 49% 50%; color: var(--foil-dark); background: radial-gradient(ellipse at 30% 20%,var(--foil-light),var(--gold) 65%,var(--foil-dark)); box-shadow: var(--wax-shadow); overflow: hidden; }
+.wax-seal { position: absolute; top: 49%; left: 50%; transform: translate(-50%,-50%); height: 88px; width: 88px; border-radius: 48% 51% 49% 50%; filter: var(--seal-relief-shadow); overflow: hidden; }
+.floral-seal-art { display: block; width: 100%; height: 100%; object-fit: contain; }
 .wax-seal::after { content: ""; position: absolute; inset: -20%; background: var(--gold-shimmer); transform: translateX(-110%); animation: seal-shimmer 6s ease-in-out infinite; }
 .seal-rosette { position: absolute; inset: 9px; border: 1px dotted var(--foil-dark); border-radius: 50%; }
 .seal-initials { display: block; margin-top: 20px; font-family: var(--font-display); font-size: 26px; font-style: italic; line-height: 1.2; text-transform: none; }
@@ -228,6 +234,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .card-couple span { display: block; font-size: 24px; color: var(--gold); font-style: italic; }
 .card-blessing { font-family: var(--font-display); font-size: 13px; font-style: italic; margin: 9px 0; }
 .opening.is-opening .wax-seal { animation: wax-release .6s ease-in forwards; }
+.opening.is-opening .envelope-filigree { opacity: 0; transition: opacity .3s; }
 .opening.is-opening .envelope-flap { animation: flap-open 1s .35s ease-in-out forwards; }
 .opening.is-opening .emerging-card { animation: card-emerge 2.4s .7s cubic-bezier(.22,.7,.24,1) forwards; }
 .opening.is-opening .envelope-wrap { animation: paper-settle 2.9s ease-in-out forwards; }
@@ -324,7 +331,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes invitation-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1000px) {
  .opening .stationery-art { object-fit: cover; object-position: center; opacity: .65; }
- .opening::after { content: ""; position: absolute; inset: 20px; border: 1px solid var(--border); pointer-events: none; }
  .opening h1 { font-size: 78px; }
  .invitation-hero .stationery-art { object-fit: cover; object-position: center; opacity: .55; }
 }
@@ -333,11 +339,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
  .opening h1 { font-size: 46px; margin: 12px 0; }
  .opening .arabic { font-size: 24px; margin-bottom: 4px; }
  .opening-subtitle { font-size: 21px; margin: 9px 0 12px; }
- .envelope-stage { width: 100%; margin: 34px auto 25px; padding: 10px 0; }
+ .envelope-stage { width: 100%; margin: 110px auto 100px; padding: 10px 0; }
+ .envelope-flowers-top { width: 230px; top: -140px; left: -89px; }
+ .envelope-flowers-bottom { width: 210px; bottom: -143px; right: -86px; }
  .envelope-stage::before { inset: -12px -10px; }
  .envelope-stage::after { top: -33px; font-size: 23px; }
  .envelope-wrap { width: 330px; max-width: 100%; margin: 0 auto; }
- .wax-seal { width: 65px; height: 65px; }
+ .wax-seal { width: 70px; height: 70px; }
  .seal-initials { font-size: 21px; margin-top: 16px; }
  .seal-leaf { font-size: 12px; }
  .envelope-monogram { bottom: 20px; font-size: 14px; }

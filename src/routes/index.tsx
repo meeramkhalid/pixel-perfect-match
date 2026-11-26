@@ -7,6 +7,7 @@ import { WeddingEnvelope } from "@/components/wedding-envelope";
 import { WeddingEvents } from "@/components/wedding-events";
 import { initialEvents } from "@/lib/wedding-events";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
+import embossedStationery from "@/assets/embossed-stationery.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,19 +59,12 @@ function Index() {
   }
   if (!opened) return (
     <main className={`opening ${opening ? "is-opening" : ""}`}>
-      <img className="stationery-art" src={stationery.url} alt="" />
+      <img className="opening-backdrop" src={embossedStationery.url} alt="" />
       <div className="opening-inner">
-        <div className="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <p className="eyebrow text-muted-foreground">A celebration of two families</p>
-        <h1>Hassan <span>&</span> Anaya</h1>
-        <p className="opening-subtitle">You are cordially invited</p>
-        <WeddingOrnament />
         <WeddingEnvelope opening={opening} onOpen={openInvitation} />
-        <p className="awaiting-message" aria-live="polite">{opening ? "A beautiful beginning…" : "A special invitation awaits you"}</p>
         <Button variant="invitation" onClick={openInvitation} disabled={opening}>
-          {opening ? "With love…" : "Open your invitation"}<ArrowRight />
+          Open your invitation<ArrowRight />
         </Button>
-        <div className="opening-footer"><Heart strokeWidth={1.2} />An invitation to a beautiful beginning</div>
       </div>
     </main>
   );

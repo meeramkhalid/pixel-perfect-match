@@ -1,8 +1,12 @@
 # Wedding invitation foundation
 
-- [ ] Design distinct illustrated Baraat and Walima panels.
-- [ ] Add editable preview details, event timeline, next-event countdown, directions, and separate WhatsApp sharing.
-- [ ] Test date selection and link rules and verify the edit/share flow on desktop and mobile.
+- [x] Remove border crossing the emerging card while preserving the opening choreography.
+- [x] Refine opening backdrop, lifelike overlapping flowers, floral wax seal, and remove extra opening text.
+- [x] Verify the refined opening on desktop and mobile.
+
+- [x] Design distinct illustrated Baraat and Walima panels.
+- [x] Add editable preview details, event timeline, next-event countdown, directions, and separate WhatsApp sharing.
+- [x] Test date selection and link rules and verify the edit/share flow on desktop and mobile.
 
 - [x] Put the groom first throughout the invitation and metadata.
 - [x] Create an ornamental, textured envelope with wax seal and an emerging card animation.
