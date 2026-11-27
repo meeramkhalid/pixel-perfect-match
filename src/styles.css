@@ -387,3 +387,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
  html { scroll-behavior: auto; }
  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Tactile folded-paper envelope + delicate corner flowers */
+.envelope-body { background: var(--paper-grain), linear-gradient(160deg, var(--paper), var(--envelope)); box-shadow: 0 30px 50px -22px oklch(0.35 0.03 70 / .35), 0 4px 10px oklch(0.35 0.03 70 / .12); }
+.envelope-liner { opacity: .18; }
+.envelope-left { filter: drop-shadow(3px 0 3px oklch(0.35 0.03 70 / .12)); }
+.envelope-right { filter: drop-shadow(-3px 0 3px oklch(0.35 0.03 70 / .12)); }
+.envelope-bottom { filter: drop-shadow(0 -3px 4px oklch(0.35 0.03 70 / .14)); }
+.envelope-flap { filter: drop-shadow(0 5px 6px oklch(0.35 0.03 70 / .2)); }
+.envelope-flowers { width: 240px; filter: drop-shadow(0 10px 12px oklch(0.3 0.03 70 / .28)); }
+.envelope-flowers-top { top: -70px; left: -70px; transform: none; }
+.envelope-flowers-bottom { bottom: -70px; right: -70px; width: 240px; transform: rotate(180deg); }
+.invitation-page { background-image: var(--paper-grain); }
+@media (max-width: 640px) {
+  .envelope-flowers, .envelope-flowers-bottom { width: 160px; }
+  .envelope-flowers-top { top: -48px; left: -36px; }
+  .envelope-flowers-bottom { bottom: -48px; right: -36px; }
+}

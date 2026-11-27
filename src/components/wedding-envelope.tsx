@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
-import flowers from "@/assets/real-wedding-flowers.webp.asset.json";
+import flowers from "@/assets/lilac-corner-flowers.webp.asset.json";
 import floralSeal from "@/assets/floral-wax-seal.webp.asset.json";
 
 function EnvelopeFiligree() {
