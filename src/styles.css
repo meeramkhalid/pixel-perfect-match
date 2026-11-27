@@ -404,3 +404,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .envelope-flowers-top { top: -48px; left: -36px; }
   .envelope-flowers-bottom { bottom: -48px; right: -36px; }
 }
+
+/* Layered reference-style corner florals: fuller clusters behind, small accents in front */
+.envelope-wrap { z-index: 2; }
+.envelope-flowers-back { z-index: 1; width: 300px; }
+.envelope-flowers-front { z-index: 9; width: 150px; }
+.envelope-flowers-back.envelope-flowers-top { top: -150px; left: -120px; transform: scaleY(-1) rotate(8deg); }
+.envelope-flowers-back.envelope-flowers-bottom { bottom: -150px; right: -120px; top: auto; left: auto; transform: scaleX(-1) rotate(8deg); }
+.envelope-flowers-front.envelope-flowers-top { top: -22px; left: -26px; transform: scaleY(-1) rotate(-6deg); }
+.envelope-flowers-front.envelope-flowers-bottom { bottom: -22px; right: -26px; top: auto; left: auto; transform: scaleX(-1) rotate(-6deg); }
+@media (max-width: 640px) {
+  .envelope-flowers-back, .envelope-flowers-back.envelope-flowers-bottom { width: 210px; }
+  .envelope-flowers-front, .envelope-flowers-front.envelope-flowers-bottom { width: 100px; }
+  .envelope-flowers-back.envelope-flowers-top { top: -85px; left: -62px; }
+  .envelope-flowers-back.envelope-flowers-bottom { bottom: -85px; right: -62px; }
+  .envelope-flowers-front.envelope-flowers-top { top: -14px; left: -16px; }
+  .envelope-flowers-front.envelope-flowers-bottom { bottom: -14px; right: -16px; }
+}

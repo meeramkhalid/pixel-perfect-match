@@ -44,8 +44,10 @@ export function WeddingEnvelope({ opening, onOpen }: { opening: boolean; onOpen:
           <span className="wax-seal"><img src={floralSeal.url} alt="" className="floral-seal-art" /></span>
         </Button>
       </div>
-      <img src={flowers.url} className="envelope-flowers envelope-flowers-top" alt="" />
-      <img src={flowers.url} className="envelope-flowers envelope-flowers-bottom" alt="" />
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-back envelope-flowers-top" alt="" />
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-back envelope-flowers-bottom" alt="" />
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-front envelope-flowers-top" alt="" />
+      <img src={flowers.url} className="envelope-flowers envelope-flowers-front envelope-flowers-bottom" alt="" />
     </div>
   );
 }
