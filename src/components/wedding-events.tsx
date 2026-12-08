@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, CalendarDays, Clock3, MapPin, MessageCircle, Pencil, Save, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, Clock3, MapPin, Pencil, Save, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WeddingOrnament } from "@/components/wedding-ornament";
-import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventShareUrl, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
+import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
 import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
 import walimaArt from "@/assets/walima-panel.png.asset.json";
 
@@ -47,8 +47,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
               <div className="event-time-block"><Clock3 /><p>{displayTime(event.time)}</p></div>
               <div className="event-venue-block"><MapPin /><h4>{event.venue || "[Venue name to be confirmed]"}</h4><p>{event.address || "[Complete venue address to be confirmed]"}</p></div>
               <div className="event-actions">
-                {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button> : <Button variant="event" disabled title="Add the complete venue address to enable directions"><MapPin />Directions</Button>}
-                <Button variant="event" aria-label={`Share ${event.title} on WhatsApp`} onClick={() => window.open(eventShareUrl(event, window.location.href), "_blank", "noopener,noreferrer")}><MessageCircle />WhatsApp</Button>
+                {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button> : null}
               </div>
               <Button variant="event" className="event-next" onClick={() => moveTo(event.id === "baraat" ? "walima" : "baraat")}>{i === 0 ? <>Walima<ArrowDown /></> : <>Baraat<ArrowUp /></>}</Button>
             </div>
