@@ -467,6 +467,3 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .envelope-flowers-front.envelope-flowers-top { transform: rotate(86deg) scale(.95); }
 }
-
-/* Softer, more realistic lighting on all florals: lifted and slightly muted colour (sage leaves, pastel blooms) plus a tight contact shadow and a wide soft ambient shadow so they sit on the paper. Size and shape are unchanged. */
-.envelope-flowers.envelope-flowers-back, .envelope-flowers.envelope-flowers-front { filter: brightness(1.09) saturate(.84) contrast(.97) drop-shadow(0 1.5px 1.5px rgba(70,55,85,.32)) drop-shadow(0 9px 12px rgba(70,55,85,.26)); }
