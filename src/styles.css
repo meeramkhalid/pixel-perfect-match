@@ -439,14 +439,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Natural, defined corner florals: large lilac sprays cropped by the screen edge, arranged differently on each side */
 .envelope-flowers-back { filter: drop-shadow(0 5px 5px rgba(70,50,80,.3)); }
-.envelope-flowers-front { filter: drop-shadow(0 6px 5px rgba(70,50,80,.35)); }
-.envelope-flowers-back.envelope-flowers-top { width: 500px; top: -215px; left: -215px; transform: scaleY(-1) rotate(2deg); }
-.envelope-flowers-back.envelope-flowers-bottom { width: 330px; bottom: -215px; right: -205px; transform: scaleX(-1) rotate(-14deg); }
-.envelope-flowers-front.envelope-flowers-top { width: 210px; top: -50px; left: -65px; transform: scaleY(-1) rotate(-10deg); }
-.envelope-flowers-front.envelope-flowers-bottom { width: 130px; bottom: -45px; right: 20px; transform: scaleX(-1) rotate(30deg); }
+.envelope-flowers-front { display: none; }
+/* Top-left: soften two small bud sprigs (feathered holes in the photo) so the spray is less bushy */
+.envelope-flowers-back.envelope-flowers-top { width: 500px; top: -215px; left: -215px; transform: scaleY(-1) rotate(2deg); -webkit-mask-image: radial-gradient(ellipse 9% 7.5% at 48% 48%, transparent 55%, #000 100%), radial-gradient(ellipse 7% 7% at 32% 19%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 9% 7.5% at 48% 48%, transparent 55%, #000 100%), radial-gradient(ellipse 7% 7% at 32% 19%, transparent 55%, #000 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* Bottom-right: one main spray, rising along the right edge and just tucking over the envelope corner */
+.envelope-flowers-back.envelope-flowers-bottom { z-index: 9; width: 330px; bottom: -250px; right: -150px; transform: scaleX(-1) rotate(30deg); }
 @media (max-width: 640px) {
   .envelope-flowers-back.envelope-flowers-top { width: 350px; top: -150px; left: -92px; }
-  .envelope-flowers-back.envelope-flowers-bottom { width: 205px; bottom: -244px; right: -62px; transform: scaleX(-1) rotate(-34deg); }
-  .envelope-flowers-front.envelope-flowers-top { width: 135px; top: -34px; left: -22px; }
-  .envelope-flowers-front.envelope-flowers-bottom { width: 90px; bottom: -34px; right: 4px; }
+  .envelope-flowers-back.envelope-flowers-bottom { width: 225px; bottom: -212px; right: -78px; transform: scaleX(-1) rotate(46deg); }
 }
