@@ -49,7 +49,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
               <div className="event-actions">
                 {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button> : null}
               </div>
-              <Button variant="event" className="event-next" onClick={() => moveTo(event.id === "baraat" ? "walima" : "baraat")}>{i === 0 ? <>Walima<ArrowDown /></> : <>Baraat<ArrowUp /></>}</Button>
+              {event.id !== "baraat" && <Button variant="event" className="event-next" onClick={() => moveTo(event.id === "baraat" ? "walima" : "baraat")}>{i === 0 ? <>Walima<ArrowDown /></> : <>Baraat<ArrowUp /></>}</Button>}
             </div>
           </section>;
         })}
