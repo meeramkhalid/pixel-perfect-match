@@ -545,3 +545,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .wisteria-arch { inset: 3% -2% 3%; width: 104%; }
   .invitation-content { padding-top: 78px; }
 }
+
+/* Phone: start the text higher, inside the broader arch top */
+@media (max-width: 640px) {
+  .invitation-content { padding-top: 56px; }
+}
