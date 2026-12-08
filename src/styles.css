@@ -550,3 +550,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .invitation-content { padding-top: 56px; }
 }
+
+/* Phone: text starts higher, no empty space under the page, bottom sprigs slightly larger and spilling into the next section */
+@media (max-width: 640px) {
+  .invitation-hero { min-height: 0; height: auto; align-items: start; overflow-x: clip; overflow-y: visible; z-index: 2; }
+  .invitation-hero .wisteria-frame { overflow: visible; }
+  .invitation-content { padding-top: 112px; padding-bottom: 84px; }
+  .invitation-hero .wisteria-corner-sprig { width: 112px; bottom: -28px; }
+}
