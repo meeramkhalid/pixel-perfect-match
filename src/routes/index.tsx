@@ -82,9 +82,7 @@ function Index() {
             <h1 className="couple-name">Muhammad Hassan</h1>
             <div className="couple-ampersand">&</div>
             <h2 className="couple-name">Anaya Khalid</h2>
-            <p className="celebration-caption">A celebration of two families</p>
             <WeddingOrnament />
-            <div className="hero-dates">{events.map(event => <p key={event.id}><span>{event.title}</span>{[event.day || dayFromDate(event.date), displayDate(event.date)].filter(Boolean).join(", ")}</p>)}</div>
             <Button variant="stationery" size="icon" className="scroll-cue" aria-label="View the wedding celebrations" onClick={() => goTo("celebrations")}><ArrowDown strokeWidth={1} /></Button>
           </div>
         </section>
