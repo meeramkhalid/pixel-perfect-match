@@ -436,3 +436,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .envelope-flap::after { display: none; }
 .envelope-filigree, .flap-ornament { display: none; }
 .opening.is-opening .flap-shadow { opacity: 0; }
+
+/* 3D flower depth: parallax by layer, slow sway, and softer long shadows on the front layer */
+.envelope-stage { --px: 0; --py: 0; }
+.envelope-flowers { transition: opacity .6s, transform 1.2s, translate .45s cubic-bezier(.2,.7,.2,1); will-change: translate, rotate; transform-origin: center; }
+.envelope-flowers-back { filter: drop-shadow(0 8px 10px oklch(0.3 0.03 70 / .22)) saturate(.94) brightness(.98); translate: calc(var(--px) * -12px) calc(var(--py) * -9px); animation: flower-sway-a 9s ease-in-out infinite; }
+.envelope-flowers-front { filter: drop-shadow(0 16px 14px oklch(0.28 0.03 70 / .34)) drop-shadow(0 3px 3px oklch(0.28 0.03 70 / .22)); translate: calc(var(--px) * -30px) calc(var(--py) * -22px); animation: flower-sway-b 7s ease-in-out infinite; }
+.envelope-flowers-back.envelope-flowers-bottom { animation-delay: -4s; }
+.envelope-flowers-front.envelope-flowers-bottom { animation-delay: -3s; }
+.opening.is-opening .envelope-flowers { animation-play-state: paused; }
+@keyframes flower-sway-a { 0%,100% { rotate: -.9deg; } 50% { rotate: 1.1deg; } }
+@keyframes flower-sway-b { 0%,100% { rotate: 1.4deg; } 50% { rotate: -1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .envelope-flowers { animation: none !important; translate: none !important; } }
+@media (max-width: 640px) {
+  .envelope-flowers-back { translate: calc(var(--px) * -6px) calc(var(--py) * -5px); }
+  .envelope-flowers-front { translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
+}
