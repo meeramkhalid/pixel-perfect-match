@@ -639,3 +639,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-section.event-baraat .event-panel-art { z-index: 0; filter: saturate(1.12) contrast(1.08) brightness(.93); }
 .event-section.event-baraat::before { content: ""; position: absolute; inset: 0; background: #7a1530; mix-blend-mode: multiply; opacity: .34; pointer-events: none; z-index: 1; }
 .event-section.event-baraat .event-panel-content { z-index: 2; }
+
+/* Baraat: minimal ivory dome and lamps; flowers and busy ornament faded out into plain wine */
+.event-section.event-baraat::before { content: none; }
+.event-section.event-baraat .event-panel-art { filter: saturate(.55) brightness(1.1) contrast(1.08); -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 40%, transparent 56%); mask-image: linear-gradient(to bottom, #000 0, #000 40%, transparent 56%); }
+.event-section.event-baraat::after { content: ""; position: absolute; left: 19%; right: 19%; bottom: 30px; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 228, 205, .55), transparent); pointer-events: none; }
+.event-baraat .event-venue-block { margin-bottom: 18px; }
