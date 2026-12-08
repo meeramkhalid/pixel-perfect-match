@@ -1,5 +1,4 @@
 import type React from "react";
-import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
@@ -8,20 +7,8 @@ import cotton from "@/assets/cotton-paper.webp.asset.json";
 import floralSeal from "@/assets/floral-wax-seal.webp.asset.json";
 
 export function WeddingEnvelope({ opening, onOpen }: { opening: boolean; onOpen: () => void }) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  // Parallax: expose pointer position (-1..1) as --px/--py so each flower layer can shift by its own depth.
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const set = (x: number, y: number) => { el.style.setProperty("--px", x.toFixed(3)); el.style.setProperty("--py", y.toFixed(3)); };
-    const move = (e: PointerEvent) => set((e.clientX / window.innerWidth - 0.5) * 2, (e.clientY / window.innerHeight - 0.5) * 2);
-    const reset = () => set(0, 0);
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", reset);
-    return () => { window.removeEventListener("pointermove", move); document.removeEventListener("pointerleave", reset); };
-  }, []);
   return (
-    <div ref={stageRef} className="envelope-stage" style={{ "--cotton": `url(${cotton.url})` } as React.CSSProperties}>
+    <div className="envelope-stage" style={{ "--cotton": `url(${cotton.url})` } as React.CSSProperties}>
       <div className="envelope-wrap">
         <div className="envelope-body"><div className="envelope-liner" /></div>
         <div className="emerging-card" aria-hidden="true">
