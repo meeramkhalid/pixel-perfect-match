@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       { title: "Hassan & Anaya — A Celebration of Two Families" },
       { name: "description", content: "You are warmly invited to celebrate the wedding of Muhammad Hassan and Anaya Khalid. Open a personalised Pakistani wedding invitation." },
       { property: "og:title", content: "Hassan & Anaya — You're Invited" },
-      { property: "og:description", content: "With love and joy, a celebration of two families. The wedding invitation of Muhammad Hassan and Anaya Khalid." },
+      { property: "og:description", content: "With love and joy, the family of Muhammad Hassan invites you to celebrate his wedding with Anaya Khalid." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -86,7 +86,7 @@ function Index() {
             <p className="blessing-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
             <WeddingOrnament />
             <p className="urdu" lang="ur" dir="rtl">دعوتِ شادی</p>
-            <p className="invitation-intro">Together with our families,<br />we joyfully invite you to celebrate<br />the wedding of</p>
+            <p className="invitation-intro">With the blessings of Allah,<br />[Groom’s father’s name] & [Groom’s mother’s name]<br />joyfully invite you to celebrate<br />the wedding of their beloved son</p>
             <h1 className="couple-name">Muhammad Hassan</h1>
             <div className="couple-ampersand">&</div>
             <h2 className="couple-name">Anaya Khalid</h2>
@@ -99,15 +99,15 @@ function Index() {
         <WeddingEvents events={events} onChange={updated => setEvents(current => current.map(event => event.id === updated.id ? updated : event))} />
         <section id="rsvp" className="rsvp-foundation">
           <WeddingOrnament />
-          <h2>We’d love to have you with us</h2>
-          <p>Your presence would make our celebration complete.</p>
+          <h2>Join us in celebrating our son’s special day</h2>
+          <p>Your presence and duas would mean the world to our family.</p>
           <p className="placeholder">[RSVP details to be added]</p>
         </section>
       </main>
       <footer className="wedding-footer">
         <Heart className="mx-auto size-4 text-gold" strokeWidth={1} />
-        <h2>With love & gratitude</h2>
-        <p>Hassan & Anaya</p>
+        <h2>With love & duas</h2>
+        <p>[Groom’s parents’ names] & family</p>
         <p className="eyebrow">A celebration of two families</p>
         <Button variant="stationery" onClick={replayInvitation}><RotateCcw />Replay invitation animation</Button>
       </footer>
