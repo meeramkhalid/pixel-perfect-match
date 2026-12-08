@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { WeddingEnvelope } from "@/components/wedding-envelope";
 import { WeddingEvents } from "@/components/wedding-events";
-import { initialEvents } from "@/lib/wedding-events";
+import { initialEvents, displayDate, dayFromDate } from "@/lib/wedding-events";
 import stationery from "@/assets/wedding-stationery.png.asset.json";
 import embossedStationery from "@/assets/embossed-stationery.webp.asset.json";
 
@@ -86,13 +86,13 @@ function Index() {
             <p className="blessing-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
             <WeddingOrnament />
             <p className="urdu" lang="ur" dir="rtl">دعوتِ شادی</p>
-            <p className="invitation-intro">With the blessings of Allah,<br />[Groom’s father’s name] & [Groom’s mother’s name]<br />joyfully invite you to celebrate<br />the wedding of their beloved son</p>
+            <p className="invitation-intro">With the blessings of Allah,<br />Mr. & Mrs. Khalid<br />joyfully invite you to celebrate<br />the wedding of their beloved son</p>
             <h1 className="couple-name">Muhammad Hassan</h1>
             <div className="couple-ampersand">&</div>
             <h2 className="couple-name">Anaya Khalid</h2>
             <p className="celebration-caption">A celebration of two families</p>
             <WeddingOrnament />
-            <p className="date-placeholder">[Wedding date to be confirmed]</p>
+            <div className="hero-dates">{events.map(event => <p key={event.id}><span>{event.title}</span>{[event.day || dayFromDate(event.date), displayDate(event.date)].filter(Boolean).join(", ")}</p>)}</div>
             <Button variant="stationery" size="icon" className="scroll-cue" aria-label="View the wedding celebrations" onClick={() => goTo("celebrations")}><ArrowDown strokeWidth={1} /></Button>
           </div>
         </section>
@@ -107,7 +107,7 @@ function Index() {
       <footer className="wedding-footer">
         <Heart className="mx-auto size-4 text-gold" strokeWidth={1} />
         <h2>With love & duas</h2>
-        <p>[Groom’s parents’ names] & family</p>
+        <p>Mr. & Mrs. Khalid & family</p>
         <p className="eyebrow">A celebration of two families</p>
         <Button variant="stationery" onClick={replayInvitation}><RotateCcw />Replay invitation animation</Button>
       </footer>
