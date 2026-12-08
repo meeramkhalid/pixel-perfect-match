@@ -70,13 +70,6 @@ function Index() {
   );
   return (
     <div className="invitation-page" ref={invitationRef} tabIndex={-1}>
-      <header className="wedding-nav">
-        <span className="nav-monogram">H&A</span>
-        <nav className="nav-links" aria-label="Wedding invitation">
-          {[["invitation", "Invitation"], ["baraat", "Baraat"], ["walima", "Walima"], ["rsvp", "RSVP"]].map(([id, label]) => id && <Button key={id} variant="stationery" aria-current={active === id ? "true" : undefined} onClick={() => goTo(id)}>{label}</Button>)}
-        </nav>
-        <Button variant="stationery" size="icon" aria-label="Replay invitation animation" title="Replay invitation animation" onClick={replayInvitation}><RotateCcw /></Button>
-      </header>
       <main>
         <section id="invitation" className="invitation-hero">
           <WisteriaFrame />
