@@ -539,3 +539,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .wisteria-hanging-left { left: -13%; }
   .wisteria-hanging-right { right: -13%; }
 }
+
+/* Phone: slightly wider outline, and start the text a bit higher inside it */
+@media (max-width: 640px) {
+  .wisteria-arch { inset: 3% -2% 3%; width: 104%; }
+  .invitation-content { padding-top: 78px; }
+}
