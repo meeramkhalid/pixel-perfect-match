@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
-import { BaraatFrame } from "@/components/baraat-frame";
+import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
 import walimaArt from "@/assets/walima-panel.png.asset.json";
 
 export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; onChange: (event: WeddingEvent) => void }) {
@@ -35,7 +35,8 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
         {events.map((event, i) => {
           const maps = directionsUrl(event);
           return <section id={event.id} key={event.id} className={`event-section event-${event.id}`} aria-labelledby={`${event.id}-title`}>
-            {event.id === "baraat" ? <BaraatFrame /> : <img className="event-panel-art" src={walimaArt.url} alt="" loading="lazy" />}
+            <img className="event-panel-art" src={event.id === "baraat" ? baraatArt.url : walimaArt.url} alt="" loading="lazy" />
+            {event.id === "baraat" && <img className="event-panel-art event-panel-art-lamps" src={baraatArt.url} alt="" loading="lazy" />}
             <Button variant="event" size="icon" className="event-edit" aria-label={`Edit ${event.title} details`} title={`Edit ${event.title} details`} onClick={() => setEditing({ ...event })}><Pencil /></Button>
             <div className="event-panel-content">
               <p className="eyebrow event-kicker">{event.id === "baraat" ? "An evening of love & togetherness" : "A gathering of joy & blessings"}</p>
