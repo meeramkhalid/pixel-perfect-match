@@ -624,3 +624,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .event-baraat .event-couple { font-size: 20px; }
   .event-baraat .event-date-block p { font-size: 21px; }
 }
+
+/* Baraat: full-strength lantern art, text kept inside the dome between the lamps */
+.event-section.event-baraat { min-height: 820px; padding: 104px 19% 56px; background: var(--burgundy); }
+.event-section.event-baraat .event-panel-art { opacity: 1; filter: none; }
+.event-section.event-baraat::before, .event-section.event-baraat::after { content: none; }
+.event-baraat .event-panel-content { max-width: none; }
+.event-baraat .event-kicker { display: none; }
+.event-baraat h3 { font-size: 46px; }
+.event-baraat .event-couple { font-size: 20px; }
