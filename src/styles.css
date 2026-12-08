@@ -633,3 +633,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-baraat .event-kicker { display: none; }
 .event-baraat h3 { font-size: 46px; }
 .event-baraat .event-couple { font-size: 20px; }
+
+/* Baraat: no empty space below the text, and a richer rose-gold tone instead of pale yellow */
+.event-section.event-baraat { min-height: 0; padding-bottom: 64px; }
+.event-section.event-baraat .event-panel-art { z-index: 0; filter: saturate(1.12) contrast(1.08) brightness(.93); }
+.event-section.event-baraat::before { content: ""; position: absolute; inset: 0; background: #7a1530; mix-blend-mode: multiply; opacity: .34; pointer-events: none; z-index: 1; }
+.event-section.event-baraat .event-panel-content { z-index: 2; }
