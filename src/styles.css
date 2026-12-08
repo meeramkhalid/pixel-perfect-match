@@ -652,3 +652,24 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Baraat: widen only slightly so the lamps stay clear of the screen edges; stretch vertically to keep the bottom flowers small */
 .event-section.event-baraat .event-panel-art { transform: scale(1.1, 1.32); transform-origin: 50% 6%; }
+
+/* Baraat: clean ivory dome outline, glowing gold lanterns, minimal sprigs (replaces the busy flower artwork) */
+.event-section.event-baraat { min-height: 0; padding: 104px 19% 64px; background: radial-gradient(ellipse at 50% 38%, #5a0f1f, #3f0a16 75%); }
+.event-section.event-baraat::before, .event-section.event-baraat::after { content: none; }
+.event-baraat .event-panel-content { max-width: none; z-index: 3; }
+.baraat-frame { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.baraat-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.baraat-lines path { fill: none; stroke: #efe3c8; vector-effect: non-scaling-stroke; }
+.baraat-lines path:first-child { stroke-width: 1.6; opacity: .9; }
+.baraat-lines path:last-child { stroke-width: 1; opacity: .45; }
+.baraat-lantern { position: absolute; top: 112px; width: 52px; height: 130px; }
+.baraat-lantern::before { content: ""; position: absolute; left: 50%; top: -34px; width: 1px; height: 38px; background: #d9a93c; }
+.baraat-lantern-left { left: 11%; }
+.baraat-lantern-right { right: 11%; }
+.baraat-lantern svg { position: relative; display: block; filter: drop-shadow(0 0 6px rgba(255, 200, 110, .55)); }
+.baraat-glow { position: absolute; left: 50%; top: 52%; width: 260px; height: 260px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 205, 115, .34) 0, rgba(255, 185, 85, .14) 38%, transparent 68%); mix-blend-mode: screen; animation: baraat-flicker 4.5s ease-in-out infinite; }
+@keyframes baraat-flicker { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.baraat-sprig { position: absolute; bottom: 34px; }
+.baraat-sprig-left { left: 22px; }
+.baraat-sprig-right { right: 22px; transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .baraat-glow { animation: none; } }
