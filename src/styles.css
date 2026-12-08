@@ -558,3 +558,38 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .invitation-content { padding-top: 112px; padding-bottom: 84px; }
   .invitation-hero .wisteria-corner-sprig { width: 112px; bottom: -28px; }
 }
+
+/* Baraat: lantern-lit Mughal stationery with a calm, editorial text layout */
+.event-baraat { min-height: 1000px; padding: 150px 16% 96px; }
+.event-baraat .event-panel-content { max-width: 370px; }
+.event-baraat .event-bismillah { margin: 0 0 8px; font-size: 25px; line-height: 1.6; color: var(--panel-gold); }
+.event-baraat .event-kicker { margin-bottom: 12px; font-size: 8px; letter-spacing: .17em; }
+.event-baraat .urdu { margin-bottom: 0; font-size: 23px; }
+.event-baraat h3 { margin: 8px 0 16px; font-size: 64px; font-style: italic; }
+.event-baraat .event-couple { max-width: 320px; margin: 0 auto 22px; font-size: 31px; font-style: italic; line-height: 1.12; text-wrap: balance; }
+.event-baraat .event-couple span { padding: 0 3px; }
+.event-baraat .wedding-ornament { width: 126px; opacity: .85; }
+.event-baraat .event-date-block { margin: 25px 0 15px; padding: 18px 0 16px; border-top: 1px solid var(--event-divider); border-bottom: 1px solid var(--event-divider); }
+.event-baraat .event-date-block p { margin-top: 9px; font-size: 27px; }
+.event-baraat .event-date-block span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+.event-baraat .event-time-block { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.event-baraat .event-time-block p { margin: 0; font-size: 11px; line-height: 1.5; }
+.event-baraat .event-time-block svg { flex: 0 0 auto; }
+.event-baraat .event-venue-block { margin-bottom: 22px; padding-top: 0; border-top: 0; }
+.event-baraat .event-venue-block h4 { margin: 10px 0 8px; font-size: 24px; font-style: italic; }
+.event-baraat .event-actions { gap: 8px; }
+.event-baraat .event-actions .event-button { min-width: 116px; background: color-mix(in oklab, var(--burgundy) 80%, transparent); }
+.event-baraat .event-actions .event-button:hover { background: color-mix(in oklab, var(--panel-gold) 16%, var(--burgundy)); }
+.event-baraat .event-next.event-button { margin-top: 20px; color: var(--panel-gold); }
+.event-baraat .event-edit { top: 24px; right: 24px; border-radius: 50%; border-color: var(--panel-gold); background: color-mix(in oklab, var(--burgundy) 86%, transparent); color: var(--panel-gold); backdrop-filter: blur(8px); }
+@media (max-width: 640px) {
+  .event-baraat { min-height: 1000px; padding: 144px 17% 88px; }
+  .event-baraat .event-bismillah { font-size: 22px; }
+  .event-baraat h3 { margin: 7px 0 14px; font-size: 56px; }
+  .event-baraat .event-couple { max-width: 250px; font-size: 28px; }
+  .event-baraat .event-date-block { margin-top: 22px; padding: 16px 0 14px; }
+  .event-baraat .event-date-block p { font-size: 24px; }
+  .event-baraat .event-venue-block h4 { font-size: 22px; }
+  .event-baraat .event-actions .event-button { min-width: 105px; padding: 0 11px; font-size: 10px; }
+  .event-baraat .event-edit { top: 22px; right: 20px; }
+}

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventShareUrl, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
-import baraatArt from "@/assets/baraat-panel.png.asset.json";
+import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
 import walimaArt from "@/assets/walima-panel.png.asset.json";
 
 export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; onChange: (event: WeddingEvent) => void }) {

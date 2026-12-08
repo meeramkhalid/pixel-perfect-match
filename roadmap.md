@@ -1,5 +1,8 @@
 # Wedding invitation foundation
 
+- [ ] Restyle Baraat with the reference-inspired gold arch, lanterns, ivory florals, and refined typography.
+- [ ] Verify the updated Baraat panel and its editing controls on mobile and desktop.
+
 - [x] Replace the rose placement with delicate reference-inspired corner flowers.
 - [x] Make the envelope look like tactile folded paper and coordinate the invitation interior.
 - [x] Verify the updated opening and invitation on mobile and desktop.
