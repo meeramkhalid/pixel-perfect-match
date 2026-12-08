@@ -530,3 +530,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .wisteria-hanging, .wisteria-corner-sprig { transition: none; }
 }
+
+/* Wider arch so the text sits inside it, and shorter hanging wisteria that fades out like the reference */
+.wisteria-hanging { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 88%); mask-image: linear-gradient(to bottom, #000 58%, transparent 88%); }
+@media (max-width: 640px) {
+  .wisteria-arch { inset: 3%; width: 94%; height: 94%; opacity: .6; }
+  .wisteria-hanging { width: 52%; top: -3%; }
+  .wisteria-hanging-left { left: -13%; }
+  .wisteria-hanging-right { right: -13%; }
+}
