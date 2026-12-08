@@ -462,3 +462,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .envelope-flowers-front.envelope-flowers-top { z-index: 8; width: 250px; left: -122px; top: -183px; transform-origin: 50% 77%; transform: rotate(58deg) scale(.8); clip-path: inset(64% 0% 0% 50%); }
 }
+
+/* Phone: let the corner sprig hang down along the envelope's left edge so that area is filled */
+@media (max-width: 640px) {
+  .envelope-flowers-front.envelope-flowers-top { transform: rotate(86deg) scale(.95); }
+}
