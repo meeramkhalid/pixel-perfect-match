@@ -6,7 +6,7 @@ export function WisteriaFrame({ compact = false }: { compact?: boolean }) {
     <div className={`wisteria-frame${compact ? " wisteria-frame-compact" : ""}`} aria-hidden="true">
       <svg className="wisteria-arch" viewBox="0 0 600 860" preserveAspectRatio="none">
         <path
-          d="M30 840 V250 C30 196 104 160 172 140 C232 122 272 80 300 24 C328 80 368 122 428 140 C496 160 570 196 570 250 V840"
+          d="M30 840 V200 C30 120 90 80 150 62 C225 40 270 36 300 8 C330 36 375 40 450 62 C510 80 570 120 570 200 V840"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.15"
