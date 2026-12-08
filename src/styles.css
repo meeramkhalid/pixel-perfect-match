@@ -451,3 +451,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   /* Phone: a few small buds and a leaf fill the corner where the large leaf was removed (a cropped piece of the same flower photo) */
   .envelope-flowers-front.envelope-flowers-top { display: block; z-index: 9; width: 250px; left: -65px; top: -151px; transform: rotate(58deg); clip-path: inset(58% 0% 6% 48%); filter: drop-shadow(0 4px 4px rgba(70,50,80,.3)); }
 }
+
+/* Phone: shorter bud sprig over the envelope's top-left corner, plus a thin sprig trailing down the left edge */
+@media (max-width: 640px) {
+  .envelope-flowers-front.envelope-flowers-top { clip-path: inset(58% 19.5% 6% 48%); }
+  .envelope-flowers-front.envelope-flowers-bottom { display: block; z-index: 8; width: 240px; left: -66px; top: 30px; right: auto; bottom: auto; transform: rotate(95deg); clip-path: inset(64% 0% 6% 60%); -webkit-mask-image: linear-gradient(to right, transparent 60%, #000 66%); mask-image: linear-gradient(to right, transparent 60%, #000 66%); filter: drop-shadow(0 4px 4px rgba(70,50,80,.3)); }
+}
