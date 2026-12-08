@@ -60,7 +60,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
         <p className="eyebrow text-gold">Every moment brings us closer</p>
         <h2>{upcoming ? `Until ${upcoming.title}` : "Until we celebrate"}</h2>
         <div className="countdown-units">{(["days", "hours", "minutes", "seconds"] as const).map(unit => <div key={unit}><span>{parts ? String(parts[unit]).padStart(2, "0") : "—"}</span><small>{unit}</small></div>)}</div>
-        <p className="countdown-note">{upcoming ? `${displayDate(upcoming.date)} · ${displayTime(upcoming.time)}` : allScheduled && now !== null ? "With love, thank you for celebrating with us." : "[Event dates and starting times to be confirmed]"}</p>
+        <p className="countdown-note">{upcoming ? `${displayDate(upcoming.date)} · ${displayTime(upcoming.time)}` : allScheduled && now !== null ? "With love, thank you for celebrating with us." : events.some(event => event.date) ? events.filter(event => event.date).map(event => `${event.title}: ${displayDate(event.date)}`).join(" · ") : "[Event dates and starting times to be confirmed]"}</p>
         <WeddingOrnament />
       </section>
       <Dialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}>
