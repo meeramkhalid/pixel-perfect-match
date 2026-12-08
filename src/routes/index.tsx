@@ -78,7 +78,7 @@ function Index() {
             <p className="blessing-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
             <WeddingOrnament />
             <p className="urdu" lang="ur" dir="rtl">دعوتِ شادی</p>
-            <p className="invitation-intro">With the blessings of Allah,<br />Mr. & Mrs. Khalid<br />joyfully invite you to celebrate<br />the wedding of their beloved son</p>
+            <p className="invitation-intro">With the blessings of Allah,<br />Mr. & Mrs. Khalid Mehmood<br />joyfully invite you to celebrate<br />the wedding of their beloved son</p>
             <h1 className="couple-name">Muhammad Hassan</h1>
             <div className="couple-ampersand">&</div>
             <h2 className="couple-name">Anaya Khalid</h2>
@@ -97,7 +97,7 @@ function Index() {
       <footer className="wedding-footer">
         <Heart className="mx-auto size-4 text-gold" strokeWidth={1} />
         <h2>With love & duas</h2>
-        <p>Mr. & Mrs. Khalid & family</p>
+        <p>Mr. & Mrs. Khalid Mehmood & family</p>
         <p className="eyebrow">A celebration of two families</p>
         <Button variant="stationery" onClick={replayInvitation}><RotateCcw />Replay invitation animation</Button>
       </footer>
