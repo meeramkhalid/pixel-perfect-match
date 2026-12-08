@@ -1,7 +1,7 @@
 import type React from "react";
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
-import stationery from "@/assets/wedding-stationery.png.asset.json";
+import { WisteriaFrame } from "@/components/wisteria-frame";
 import flowers from "@/assets/lilac-corner-flowers.webp.asset.json";
 import cotton from "@/assets/cotton-paper.webp.asset.json";
 import floralSeal from "@/assets/floral-wax-seal.webp.asset.json";
@@ -12,7 +12,7 @@ export function WeddingEnvelope({ opening, onOpen }: { opening: boolean; onOpen:
       <div className="envelope-wrap">
         <div className="envelope-body"><div className="envelope-liner" /></div>
         <div className="emerging-card" aria-hidden="true">
-          <img src={stationery.url} className="stationery-art" alt="" />
+          <WisteriaFrame compact />
           <div className="emerging-card-content">
             <WeddingOrnament />
             <p className="eyebrow">The wedding of</p>

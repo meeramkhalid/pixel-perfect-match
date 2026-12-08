@@ -6,7 +6,7 @@ import { WeddingOrnament } from "@/components/wedding-ornament";
 import { WeddingEnvelope } from "@/components/wedding-envelope";
 import { WeddingEvents } from "@/components/wedding-events";
 import { initialEvents, displayDate, dayFromDate } from "@/lib/wedding-events";
-import stationery from "@/assets/wedding-stationery.png.asset.json";
+import { WisteriaFrame } from "@/components/wisteria-frame";
 import embossedStationery from "@/assets/embossed-stationery.webp.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -79,9 +79,8 @@ function Index() {
       </header>
       <main>
         <section id="invitation" className="invitation-hero">
-          <img className="stationery-art" src={stationery.url} alt="" />
+          <WisteriaFrame />
           <div className="invitation-content">
-            <div className="arch-frame" />
             <div className="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <p className="blessing-translation">In the name of Allah, the Most Gracious, the Most Merciful</p>
             <WeddingOrnament />

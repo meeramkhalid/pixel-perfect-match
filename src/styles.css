@@ -481,3 +481,52 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .invitation-hero .stationery-art { opacity: .9; -webkit-mask-image: radial-gradient(ellipse 48% 21% at 0% 0%, #000 55%, transparent 100%), radial-gradient(ellipse 44% 19% at 100% 100%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 48% 21% at 0% 0%, #000 55%, transparent 100%), radial-gradient(ellipse 44% 19% at 100% 100%, #000 55%, transparent 100%); }
 }
+
+/* Reference-inspired wisteria invitation: airy hanging color, ivory paper and a fine Mughal arch */
+.wisteria-frame { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.wisteria-arch { position: absolute; inset: 5% 13% 4%; width: 74%; height: 91%; color: var(--gold); opacity: .52; }
+.wisteria-hanging { position: absolute; top: -3%; width: min(38%, 360px); height: auto; opacity: .94; filter: drop-shadow(0 5px 5px oklch(0.36 0.035 305 / .12)); }
+.wisteria-hanging-left { left: -3%; }
+.wisteria-hanging-right { right: -3%; transform: scaleX(-1); }
+.wisteria-corner-sprig { position: absolute; bottom: -2%; width: clamp(80px, 13%, 145px); height: auto; opacity: .82; filter: drop-shadow(0 3px 3px oklch(0.36 0.035 305 / .1)); }
+.wisteria-sprig-left { left: -1%; transform: scaleX(-1); }
+.wisteria-sprig-right { right: -1%; }
+.invitation-hero { height: auto; min-height: 960px; max-height: none; padding: 0 24px; background: var(--paper-grain), radial-gradient(ellipse at 50% 40%, var(--background), var(--paper)); }
+.invitation-content { z-index: 1; width: min(100%, 540px); padding: 108px 30px 76px; }
+.invitation-content .arabic { font-size: 28px; margin-bottom: 6px; }
+.invitation-content .blessing-translation { margin-bottom: 25px; }
+.invitation-content .urdu { margin: 22px 0 6px; }
+.invitation-content .invitation-intro { margin: 18px auto 27px; font-size: 17px; line-height: 1.7; }
+.invitation-content .couple-name { font-size: 57px; }
+.invitation-content .couple-ampersand { font-size: 36px; }
+.invitation-content .celebration-caption { margin: 19px 0 14px; }
+.invitation-content .hero-dates { margin-top: 16px; }
+.invitation-content .scroll-cue { margin-top: 19px; }
+.emerging-card { background: var(--paper-grain), var(--paper); }
+.wisteria-frame-compact .wisteria-arch { inset: 4% 9% 4%; width: 82%; height: 92%; opacity: .42; }
+.wisteria-frame-compact .wisteria-hanging { top: -12%; width: 47%; opacity: .65; }
+.wisteria-frame-compact .wisteria-hanging-left { left: -11%; }
+.wisteria-frame-compact .wisteria-hanging-right { right: -11%; }
+.wisteria-frame-compact .wisteria-corner-sprig { width: 18%; opacity: .6; }
+@media (max-width: 640px) {
+  .invitation-hero { min-height: 900px; padding: 0 16px; }
+  .wisteria-arch { inset: 4% 5% 4%; width: 90%; height: 92%; opacity: .48; }
+  .wisteria-hanging { top: -1%; width: 59%; }
+  .wisteria-hanging-left { left: -17%; }
+  .wisteria-hanging-right { right: -17%; }
+  .wisteria-corner-sprig { width: 92px; bottom: -1%; }
+  .wisteria-sprig-left { left: -18px; }
+  .wisteria-sprig-right { right: -18px; }
+  .invitation-content { padding: 105px 15px 70px; }
+  .invitation-content .arabic { font-size: 23px; }
+  .invitation-content .blessing-translation { margin-bottom: 24px; }
+  .invitation-content .urdu { margin-top: 22px; }
+  .invitation-content .invitation-intro { font-size: 15px; line-height: 1.7; margin: 18px auto 28px; }
+  .invitation-content .couple-name { font-size: clamp(34px, 10vw, 42px); }
+  .invitation-content .couple-ampersand { font-size: 31px; }
+  .invitation-content .celebration-caption { font-size: 8px; }
+  .invitation-content .hero-dates { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisteria-hanging, .wisteria-corner-sprig { transition: none; }
+}

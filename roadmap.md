@@ -21,4 +21,8 @@
 - [x] Present invitation and event sections with clearly identified missing details.
 - [x] Verify the opening experience and mobile layout.
 
-Later phase, not part of this build: RSVP submission and permanent event-detail storage.- [x] Keep envelope warm ivory with real-paper look
+- [x] Replace the main invitation roses with reference-inspired hanging wisteria and a delicate gold arch.
+- [x] Carry the new floral design into the emerging card and verify mobile/desktop opening and invitation.
+
+Later phase, not part of this build: RSVP submission and permanent event-detail storage.
+- [x] Keep envelope warm ivory with real-paper look
