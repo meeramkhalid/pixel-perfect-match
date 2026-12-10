@@ -9,8 +9,8 @@ export interface WeddingEvent {
   address: string;
 }
 export const initialEvents: WeddingEvent[] = [
-  { id: "baraat", title: "Baraat", date: "2027-01-01", day: "", time: "", venue: "", address: "" },
-  { id: "walima", title: "Walima", date: "2027-01-02", day: "", time: "", venue: "", address: "" },
+  { id: "baraat", title: "Baraat", date: "", day: "", time: "", venue: "", address: "" },
+  { id: "walima", title: "Walima", date: "", day: "", time: "", venue: "", address: "" },
 ];
 export function eventTimestamp(event: WeddingEvent): number | null {
   if (!event.date || !event.time) return null;

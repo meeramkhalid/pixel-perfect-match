@@ -6,7 +6,24 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
 import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
-import walimaArt from "@/assets/walima-panel.png.asset.json";
+import walimaArch from "@/assets/walima-floral-arch.webp.asset.json";
+import walimaCorner from "@/assets/walima-corner-flowers.webp.asset.json";
+
+function WalimaDecoration() {
+  return (
+    <div className="walima-decoration" aria-hidden="true">
+      <div className="walima-arch-glow" />
+      <svg className="walima-arch-outline" viewBox="0 0 500 900" preserveAspectRatio="none">
+        <path d="M58 852V292C58 220 99 191 147 164C192 139 217 96 250 42C283 96 308 139 353 164C401 191 442 220 442 292V852Z" />
+        <path d="M72 852V300C72 234 109 207 156 181C204 154 224 115 250 70C276 115 296 154 344 181C391 207 428 234 428 300V852" />
+      </svg>
+      <img className="walima-floral-arch" src={walimaArch.url} alt="" />
+      <img className="walima-corner walima-corner-left" src={walimaCorner.url} alt="" />
+      <img className="walima-corner walima-corner-right" src={walimaCorner.url} alt="" />
+      <div className="walima-sparkles">{Array.from({ length: 14 }, (_, index) => <i key={index} />)}</div>
+    </div>
+  );
+}
 
 export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; onChange: (event: WeddingEvent) => void }) {
   const [editing, setEditing] = useState<WeddingEvent | null>(null);
@@ -35,14 +52,17 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
         {events.map((event, i) => {
           const maps = directionsUrl(event);
           return <section id={event.id} key={event.id} className={`event-section event-${event.id}`} aria-labelledby={`${event.id}-title`}>
-            <img className="event-panel-art" src={event.id === "baraat" ? baraatArt.url : walimaArt.url} alt="" loading="lazy" />
-            {event.id === "baraat" && <img className="event-panel-art event-panel-art-lamps" src={baraatArt.url} alt="" loading="lazy" />}
+            {event.id === "baraat" ? <>
+              <img className="event-panel-art" src={baraatArt.url} alt="" loading="lazy" />
+              <img className="event-panel-art event-panel-art-lamps" src={baraatArt.url} alt="" loading="lazy" />
+            </> : <WalimaDecoration />}
             <Button variant="event" size="icon" className="event-edit" aria-label={`Edit ${event.title} details`} title={`Edit ${event.title} details`} onClick={() => setEditing({ ...event })}><Pencil /></Button>
             <div className="event-panel-content">
+              {event.id === "baraat" && <p className="event-bismillah arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>}
               <p className="eyebrow event-kicker">{event.id === "baraat" ? "An evening of love & togetherness" : "A gathering of joy & blessings"}</p>
               <p className="urdu" lang="ur" dir="rtl">{event.id === "baraat" ? "بارات" : "ولیمہ"}</p>
               <h3 id={`${event.id}-title`}>{event.title}</h3>
-              <p className="event-couple">Muhammad Hassan <span>&</span> Anaya Khalid</p>
+              <p className="event-couple">{event.id === "walima" ? <>Muhammad Hassan<br /><span>&</span><br />Anaya Khalid</> : <>Muhammad Hassan <span>&</span> Anaya Khalid</>}</p>
               <WeddingOrnament />
               <div className="event-date-block"><CalendarDays /><p>{displayDate(event.date)}</p><span>{event.day || dayFromDate(event.date) || "[Day to be confirmed]"}</span></div>
               <div className="event-time-block"><Clock3 /><p>{displayTime(event.time)}</p></div>
