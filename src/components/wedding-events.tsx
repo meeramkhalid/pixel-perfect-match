@@ -6,18 +6,20 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
 import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
-import walimaArch from "@/assets/walima-floral-arch.webp.asset.json";
-import walimaCorner from "@/assets/walima-corner-flowers.webp.asset.json";
+import walimaArch from "@/assets/walima-reference-top.webp.asset.json";
+import walimaCorner from "@/assets/walima-reference-corner.webp.asset.json";
+import walimaBed from "@/assets/walima-reference-bed.webp.asset.json";
 
 function WalimaDecoration() {
   return (
     <div className="walima-decoration" aria-hidden="true">
       <div className="walima-arch-glow" />
       <svg className="walima-arch-outline" viewBox="0 0 500 900" preserveAspectRatio="none">
-        <path d="M58 852V292C58 220 99 191 147 164C192 139 217 96 250 42C283 96 308 139 353 164C401 191 442 220 442 292V852Z" />
-        <path d="M72 852V300C72 234 109 207 156 181C204 154 224 115 250 70C276 115 296 154 344 181C391 207 428 234 428 300V852" />
+        <path d="M18 876V234C18 118 122 24 250 24S482 118 482 234V876Z" />
+        <path d="M30 876V236C30 126 129 36 250 36S470 126 470 236V876" />
       </svg>
       <img className="walima-floral-arch" src={walimaArch.url} alt="" />
+      <img className="walima-floral-bed" src={walimaBed.url} alt="" />
       <img className="walima-corner walima-corner-left" src={walimaCorner.url} alt="" />
       <img className="walima-corner walima-corner-right" src={walimaCorner.url} alt="" />
       <div className="walima-sparkles">{Array.from({ length: 14 }, (_, index) => <i key={index} />)}</div>

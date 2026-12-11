@@ -36,3 +36,4 @@ use the editor.
 - Keep opening flowers as aspect-preserving transparent image layers and fade the front-only filigree before card emergence, because stretched artwork and full-envelope overlays break physical depth.
 - Keep event details in React state for preview-only edits, with bracketed empty values, and derive countdown/directions/share links through browser-safe pure helpers; permanent storage requires a separately requested authenticated editing flow.
 - Interpret event starting times in Asia/Karachi and select the earliest strictly future configured event, because guests need a consistent Pakistan-time countdown.
+- Render Walima reference cutouts as aspect-preserving transparent top, corner, and bed layers around a separate SVG outline, because the flowers must retain their original shapes while the dome adapts to screen size.

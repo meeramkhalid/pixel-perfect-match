@@ -32,3 +32,6 @@
 
 Later phase, not part of this build: RSVP submission and permanent event-detail storage.
 - [x] Keep envelope warm ivory with real-paper look
+
+- [x] Replace Walima florals with cutouts from the exact uploaded reference and broaden the oval dome.
+- [x] Verify reference-flower placement, legibility, and editing on mobile and desktop.
