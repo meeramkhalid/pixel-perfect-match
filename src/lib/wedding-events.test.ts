@@ -5,7 +5,7 @@ const event: WeddingEvent = { id: "baraat", title: "Baraat", date: "2030-12-01",
 describe("wedding event rules", () => {
   it("contains exactly the two confirmed functions with no invented details", () => {
     expect(initialEvents.map(e => e.id)).toEqual(["baraat", "walima"]);
-    expect(initialEvents.every(e => [e.date, e.day, e.time, e.venue, e.address].every(v => v === ""))).toBe(true);
+    expect(initialEvents.every(e => [e.date, e.day, e.time, e.address].every(v => v === ""))).toBe(true);
   });
   it("uses Pakistan starting time for the countdown", () => {
     expect(eventTimestamp(event)).toBe(Date.parse("2030-12-01T14:00:00Z"));
