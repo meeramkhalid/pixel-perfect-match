@@ -1,5 +1,8 @@
 # Wedding invitation foundation
 
+- [ ] Verify mobile opening with normal and reduced motion, including optional full playback and replay.
+- [ ] Restore clear Baraat lamp illumination at mobile and desktop sizes, including reduced motion.
+
 - [x] Restore crisp, complete deeper-blue Walima roses with dimensional petals and natural shadows.
 - [x] Verify the restored florals and text clearance on mobile and desktop.
 

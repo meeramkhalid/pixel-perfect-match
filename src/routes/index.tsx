@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Heart, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, Heart, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { WeddingEnvelope } from "@/components/wedding-envelope";
@@ -26,11 +26,20 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [fullOpening, setFullOpening] = useState(false);
   const [active, setActive] = useState("invitation");
   const [events, setEvents] = useState(initialEvents);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const invitationRef = useRef<HTMLDivElement>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
   useEffect(() => {
     if (opened) {
       invitationRef.current?.focus({ preventScroll: true });
@@ -41,15 +50,17 @@ function Index() {
       }
     }
   }, [opened]);
-  function openInvitation() {
+  function openInvitation(playFullOpening = false) {
     if (opening) return;
+    setFullOpening(playFullOpening);
     setOpening(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = setTimeout(() => { setOpened(true); setOpening(false); window.scrollTo(0, 0); }, reduced ? 0 : 3400);
+    timer.current = setTimeout(() => { setOpened(true); setOpening(false); window.scrollTo(0, 0); }, reduced && !playFullOpening ? 0 : 3400);
   }
   function replayInvitation() {
     setOpened(false);
     setOpening(false);
+    setFullOpening(false);
     setActive("invitation");
     window.scrollTo(0, 0);
   }
@@ -58,13 +69,14 @@ function Index() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
   if (!opened) return (
-    <main className={`opening ${opening ? "is-opening" : ""}`}>
+    <main className={`opening ${opening ? "is-opening" : ""} ${fullOpening ? "play-full-opening" : ""}`}>
       <img className="opening-backdrop" src={embossedStationery.url} alt="" />
       <div className="opening-inner">
-        <WeddingEnvelope opening={opening} onOpen={openInvitation} />
-        <Button variant="invitation" onClick={openInvitation} disabled={opening}>
+        <WeddingEnvelope opening={opening} onOpen={() => openInvitation()} />
+        <Button variant="invitation" onClick={() => openInvitation()} disabled={opening}>
           Open your invitation<ArrowRight />
         </Button>
+        {reducedMotion && <Button variant="stationery" className="full-opening-control" onClick={() => openInvitation(true)} disabled={opening}><Play />Play opening animation</Button>}
       </div>
     </main>
   );
