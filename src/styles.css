@@ -755,3 +755,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
+
+/* Walima (phone): compact so it is the same height as the Baraat panel */
+@media (max-width: 600px) {
+  .event-section.event-walima { min-height: 0; padding: 164px 12% 88px; }
+  .event-walima .event-panel-content { max-width: 300px; }
+  .event-walima .urdu { font-size: 20px; margin-bottom: 0; }
+  .event-walima h3 { font-size: 44px; margin: 2px 0 8px; }
+  .event-walima .event-couple { font-size: 23px; margin-bottom: 10px; line-height: 1.15; }
+  .event-walima .event-couple br { display: none; }
+  .event-walima .event-couple span { padding: 0 3px; font-size: 21px; }
+  .event-walima .wedding-ornament { width: 96px; }
+  .event-walima .event-date-block { margin: 12px 0 6px; padding: 10px 0 9px; }
+  .event-walima .event-date-block p { font-size: 21px; margin-bottom: 3px; }
+  .event-walima .event-time-block { margin-bottom: 8px; }
+  .event-walima .event-venue-block { margin-bottom: 0; padding-top: 10px; }
+  .event-walima .event-venue-block h4 { margin: 6px 0 4px; font-size: 19px; }
+  .event-walima .event-next { display: none; }
+  .walima-corner { width: 30%; }
+  .walima-floral-bed { width: 52%; }
+}
