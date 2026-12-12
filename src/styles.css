@@ -802,3 +802,4 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .rsvp-links i { width: 1px; height: 11px; background: color-mix(in oklab, var(--gold) 70%, transparent); }
 .rsvp-links a { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-weight: 500; }
 .rsvp-links a:hover { text-decoration: underline; }
+.rsvp-foundation .rsvp-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: .24em; color: var(--gold); margin: 22px 0 0; }
