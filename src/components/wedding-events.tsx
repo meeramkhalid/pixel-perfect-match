@@ -30,7 +30,7 @@ function WalimaDecoration() {
 export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; onChange: (event: WeddingEvent) => void }) {
   const [editing, setEditing] = useState<WeddingEvent | null>(null);
   const [canEdit, setCanEdit] = useState(false);
-  useEffect(() => { const h = window.location.hostname; setCanEdit(h.startsWith("id-preview--") || h === "localhost" || new URLSearchParams(window.location.search).has("edit")); }, []);
+  useEffect(() => { const h = window.location.hostname; setCanEdit(window.self !== window.top || h.startsWith("id-preview--") || h === "localhost" || new URLSearchParams(window.location.search).has("edit")); }, []);
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => { setNow(Date.now()); const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const upcoming = now === null ? null : nextEvent(events, now);
