@@ -6,9 +6,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { WeddingOrnament } from "@/components/wedding-ornament";
 import { countdownParts, dayFromDate, directionsUrl, displayDate, displayTime, eventTimestamp, nextEvent, type WeddingEvent, type EventId } from "@/lib/wedding-events";
 import baraatArt from "@/assets/baraat-lantern-panel.webp.asset.json";
-import walimaArch from "@/assets/walima-reference-top.webp.asset.json";
-import walimaCorner from "@/assets/walima-reference-corner.webp.asset.json";
-import walimaBed from "@/assets/walima-reference-bed.webp.asset.json";
+import walimaArch from "@/assets/walima-sculpted-top.webp.asset.json";
+import walimaCorner from "@/assets/walima-sculpted-corner.webp.asset.json";
+import walimaBed from "@/assets/walima-sculpted-bed.webp.asset.json";
 
 function WalimaDecoration() {
   return (

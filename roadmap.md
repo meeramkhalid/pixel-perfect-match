@@ -1,5 +1,8 @@
 # Wedding invitation foundation
 
+- [x] Restore crisp, complete deeper-blue Walima roses with dimensional petals and natural shadows.
+- [x] Verify the restored florals and text clearance on mobile and desktop.
+
 - [x] Restyle Walima with a realistic dusty-blue floral arch, lighter bottom flowers, and subtle fairy sparkles.
 - [x] Verify the Walima panel, reduced motion, and editing controls on mobile and desktop.
 
