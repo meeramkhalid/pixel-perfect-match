@@ -780,7 +780,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Walima (phone): roses sit on the bottom line of the text box */
 @media (max-width: 600px) {
   .event-walima .walima-floral-bed { display: none; }
-  .event-walima .walima-corner { width: 53%; bottom: -60px; clip-path: inset(0 0 105px 0); }
-  .event-walima .walima-corner-left { left: -8px; }
-  .event-walima .walima-corner-right { right: -8px; }
+  .event-walima .walima-corner { width: 53%; bottom: -112px; }
+  .event-walima .walima-corner-left { left: -2px; }
+  .event-walima .walima-corner-right { right: -2px; }
 }
