@@ -29,6 +29,8 @@ function WalimaDecoration() {
 
 export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; onChange: (event: WeddingEvent) => void }) {
   const [editing, setEditing] = useState<WeddingEvent | null>(null);
+  const [canEdit, setCanEdit] = useState(false);
+  useEffect(() => { const h = window.location.hostname; setCanEdit(h.startsWith("id-preview--") || h === "localhost" || new URLSearchParams(window.location.search).has("edit")); }, []);
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => { setNow(Date.now()); const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const upcoming = now === null ? null : nextEvent(events, now);
@@ -58,7 +60,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
               <img className="event-panel-art" src={baraatArt.url} alt="" loading="lazy" />
               <img className="event-panel-art event-panel-art-lamps" src={baraatArt.url} alt="" loading="lazy" />
             </> : <WalimaDecoration />}
-            <Button variant="event" size="icon" className="event-edit" aria-label={`Edit ${event.title} details`} title={`Edit ${event.title} details`} onClick={() => setEditing({ ...event })}><Pencil /></Button>
+            {canEdit && <Button variant="event" size="icon" className="event-edit" aria-label={`Edit ${event.title} details`} title={`Edit ${event.title} details`} onClick={() => setEditing({ ...event })}><Pencil /></Button>}
             <div className="event-panel-content">
               {event.id === "baraat" && <p className="event-bismillah arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>}
               <p className="eyebrow event-kicker">{event.id === "baraat" ? "An evening of love & togetherness" : "A gathering of joy & blessings"}</p>
