@@ -803,3 +803,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .rsvp-links a { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-weight: 500; }
 .rsvp-links a:hover { text-decoration: underline; }
 .rsvp-foundation .rsvp-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: .24em; color: var(--gold); margin: 22px 0 0; }
+
+.wedding-footer .footer-dua { margin-bottom: 4px; }
+.wedding-footer .footer-dua-ar { font-family: 'Noto Naskh Arabic', 'Amiri', serif; font-size: 24px; line-height: 1.9; color: var(--gold); margin: 0; }
+.wedding-footer .footer-dua-en { font-style: italic; font-size: 16px; line-height: 1.55; max-width: 290px; margin: 10px auto 0; }
+.footer-dua-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 150px; margin: 22px auto 14px; color: var(--gold); }
+.footer-dua-divider span { flex: 1; height: 1px; background: currentColor; opacity: .5; }
+.footer-dua-divider i { font-style: normal; font-size: 9px; }
