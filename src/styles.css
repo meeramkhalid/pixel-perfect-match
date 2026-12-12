@@ -784,3 +784,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .event-walima .walima-corner-left { left: -2px; }
   .event-walima .walima-corner-right { right: -2px; }
 }
+
+
+/* Get Directions: small text-only button under the venue name */
+.event-actions { margin-top: 12px; }
+.event-actions .event-button,
+.event-baraat .event-actions .event-button,
+.event-walima .event-actions .event-button { height: 32px; min-width: 0; padding: 0 16px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
