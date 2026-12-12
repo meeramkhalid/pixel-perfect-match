@@ -10,8 +10,8 @@ export interface WeddingEvent {
   mapUrl?: string;
 }
 export const initialEvents: WeddingEvent[] = [
-  { id: "baraat", title: "Baraat", date: "", day: "", time: "", venue: "Viva la Vida - Marriage Hall Garrison Hall No 5", address: "", mapUrl: "https://maps.app.goo.gl/tdE61hz5Mv7Z4pbv5" },
-  { id: "walima", title: "Walima", date: "", day: "", time: "", venue: "Al Jannat Royale", address: "", mapUrl: "https://maps.app.goo.gl/qcT6NuxVoUfC9PTu8" },
+  { id: "baraat", title: "Baraat", date: "2027-01-01", day: "", time: "", venue: "Viva la Vida - Marriage Hall Garrison Hall No 5", address: "", mapUrl: "https://maps.app.goo.gl/tdE61hz5Mv7Z4pbv5" },
+  { id: "walima", title: "Walima", date: "2027-01-02", day: "", time: "", venue: "Al Jannat Royale", address: "", mapUrl: "https://maps.app.goo.gl/qcT6NuxVoUfC9PTu8" },
 ];
 export function eventTimestamp(event: WeddingEvent): number | null {
   if (!event.date || !event.time) return null;
