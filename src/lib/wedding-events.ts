@@ -7,10 +7,11 @@ export interface WeddingEvent {
   time: string;
   venue: string;
   address: string;
+  mapUrl?: string;
 }
 export const initialEvents: WeddingEvent[] = [
-  { id: "baraat", title: "Baraat", date: "", day: "", time: "", venue: "", address: "" },
-  { id: "walima", title: "Walima", date: "", day: "", time: "", venue: "", address: "" },
+  { id: "baraat", title: "Baraat", date: "", day: "", time: "", venue: "Viva la Vida - Marriage Hall Garrison Hall No 5", address: "", mapUrl: "https://maps.app.goo.gl/tdE61hz5Mv7Z4pbv5" },
+  { id: "walima", title: "Walima", date: "", day: "", time: "", venue: "Al Jannat Royale", address: "", mapUrl: "https://maps.app.goo.gl/qcT6NuxVoUfC9PTu8" },
 ];
 export function eventTimestamp(event: WeddingEvent): number | null {
   if (!event.date || !event.time) return null;
@@ -26,6 +27,7 @@ export function countdownParts(target: number, now: number) {
   return { days: Math.floor(seconds / 86400), hours: Math.floor(seconds / 3600) % 24, minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60 };
 }
 export function directionsUrl(event: WeddingEvent): string | null {
+  if (event.mapUrl) return event.mapUrl;
   if (!event.address.trim()) return null;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([event.venue.trim(), event.address.trim()].filter(Boolean).join(", "))}`;
 }
