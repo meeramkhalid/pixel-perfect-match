@@ -791,3 +791,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-actions .event-button,
 .event-baraat .event-actions .event-button,
 .event-walima .event-actions .event-button { height: 32px; min-width: 0; padding: 0 16px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+
+
+/* RSVP contacts: compact rows with Call and WhatsApp links */
+.rsvp-label { margin: 22px 0 0; }
+.rsvp-contacts { list-style: none; padding: 0; margin: 12px auto 0; max-width: 330px; border-top: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); }
+.rsvp-contacts li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 4px; border-bottom: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); }
+.rsvp-name { font-family: var(--font-display); font-size: 18px; text-align: left; }
+.rsvp-links { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.rsvp-links i { width: 1px; height: 11px; background: color-mix(in oklab, var(--gold) 70%, transparent); }
+.rsvp-links a { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-weight: 500; }
+.rsvp-links a:hover { text-decoration: underline; }
