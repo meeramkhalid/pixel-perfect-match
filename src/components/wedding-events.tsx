@@ -70,9 +70,9 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
               <WeddingOrnament />
               <div className="event-date-block"><CalendarDays /><p>{displayDate(event.date)}</p><span>{event.day || dayFromDate(event.date) || "[Day to be confirmed]"}</span></div>
               <div className="event-time-block"><Clock3 /><p>{displayTime(event.time)}</p></div>
-              <div className="event-venue-block"><MapPin /><h4>{event.venue || "[Venue name to be confirmed]"}</h4><p>{event.address || "[Complete venue address to be confirmed]"}</p></div>
+              <div className="event-venue-block"><MapPin /><h4>{event.venue || "[Venue name to be confirmed]"}</h4></div>
               <div className="event-actions">
-                {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button> : null}
+                {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer">Get Directions</a></Button> : null}
               </div>
               {event.id !== "baraat" && <Button variant="event" className="event-next" onClick={() => moveTo(event.id === "baraat" ? "walima" : "baraat")}>{i === 0 ? <>Walima<ArrowDown /></> : <>Baraat<ArrowUp /></>}</Button>}
             </div>
