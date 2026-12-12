@@ -9,6 +9,12 @@ import { initialEvents, displayDate, dayFromDate } from "@/lib/wedding-events";
 import { WisteriaFrame } from "@/components/wisteria-frame";
 import embossedStationery from "@/assets/embossed-stationery.webp.asset.json";
 
+const rsvpContacts = [
+  { name: "Ch. Khalid Mehmood", phone: "923008470701" },
+  { name: "Ch. Amir Mehmood", phone: "923219405553" },
+  { name: "Muhammad Bin Qasim", phone: "923045994688" },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -103,7 +109,10 @@ function Index() {
           <WeddingOrnament />
           <h2>Join us in celebrating our son’s special day</h2>
           <p>Your presence and duas would mean the world to our family.</p>
-          <p className="placeholder">[RSVP details to be added]</p>
+          <p className="eyebrow text-gold rsvp-label">RSVP</p>
+          <ul className="rsvp-contacts">
+            {rsvpContacts.map(c => <li key={c.phone}><span className="rsvp-name">{c.name}</span><span className="rsvp-links"><a href={`tel:+${c.phone}`} aria-label={`Call ${c.name}`}>Call</a><i aria-hidden="true" /><a href={`https://wa.me/${c.phone}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${c.name}`}>WhatsApp</a></span></li>)}
+          </ul>
         </section>
       </main>
       <footer className="wedding-footer">
