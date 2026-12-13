@@ -69,7 +69,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
               <p className="event-couple">{event.id === "walima" ? <>Muhammad Hassan<br /><span>&</span><br />Anaya Khalid</> : <>Muhammad Hassan <span>&</span> Anaya Khalid</>}</p>
               <WeddingOrnament />
               <div className="event-date-block"><CalendarDays /><p>{displayDate(event.date)}</p><span>{event.day || dayFromDate(event.date) || "[Day to be confirmed]"}</span></div>
-              <div className="event-time-block"><Clock3 /><p>{displayTime(event.time)}</p></div>
+              <div className="event-time-block"><Clock3 /><p>{event.time ? `Arrival ${displayTime(event.time)}` : displayTime(event.time)}</p></div>
               <div className="event-venue-block"><MapPin /><h4>{event.venue || "[Venue name to be confirmed]"}</h4></div>
               <div className="event-actions">
                 {maps ? <Button variant="event" asChild><a href={maps} target="_blank" rel="noopener noreferrer">Get Directions</a></Button> : null}
@@ -84,7 +84,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
         <p className="eyebrow text-gold">Every moment brings us closer</p>
         <h2>{upcoming ? `Until ${upcoming.title}` : "Until we celebrate"}</h2>
         <div className="countdown-units">{(["days", "hours", "minutes", "seconds"] as const).map(unit => <div key={unit}><span>{parts ? String(parts[unit]).padStart(2, "0") : "—"}</span><small>{unit}</small></div>)}</div>
-        <p className="countdown-note">{upcoming ? `${displayDate(upcoming.date)} · ${displayTime(upcoming.time)}` : allScheduled && now !== null ? "With love, thank you for celebrating with us." : events.some(event => event.date) ? events.filter(event => event.date).map(event => `${event.title}: ${displayDate(event.date)}`).join(" · ") : "[Event dates and starting times to be confirmed]"}</p>
+        <p className="countdown-note">{upcoming ? `${displayDate(upcoming.date)} · Arrival ${displayTime(upcoming.time)}` : allScheduled && now !== null ? "With love, thank you for celebrating with us." : events.some(event => event.date) ? events.filter(event => event.date).map(event => `${event.title}: ${displayDate(event.date)}`).join(" · ") : "[Event dates and starting times to be confirmed]"}</p>
         <WeddingOrnament />
       </section>
       <Dialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}>
@@ -93,7 +93,7 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
           {editing && <form onSubmit={e => { e.preventDefault(); onChange(editing); setEditing(null); }} className="event-edit-form">
             <label>Event title<Input value={editing.title} required onChange={e => setEditing({ ...editing, title: e.target.value })} /></label>
             <div className="event-edit-row"><label>Date<Input type="date" value={editing.date} onChange={e => setEditing({ ...editing, date: e.target.value, day: dayFromDate(e.target.value) })} /></label><label>Day<Input placeholder="[Day to be confirmed]" value={editing.day} onChange={e => setEditing({ ...editing, day: e.target.value })} /></label></div>
-            <label>Starting time (PKT)<Input type="time" value={editing.time} onChange={e => setEditing({ ...editing, time: e.target.value })} /></label>
+            <label>Arrival time<Input type="time" value={editing.time} onChange={e => setEditing({ ...editing, time: e.target.value })} /></label>
             <label>Venue name<Input placeholder="[Venue name to be confirmed]" value={editing.venue} onChange={e => setEditing({ ...editing, venue: e.target.value })} /></label>
             <label>Complete venue address<Input placeholder="[Complete venue address to be confirmed]" value={editing.address} onChange={e => setEditing({ ...editing, address: e.target.value })} /></label>
             <Button variant="invitation" type="submit"><Save />Apply details</Button>
