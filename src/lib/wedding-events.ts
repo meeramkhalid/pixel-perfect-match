@@ -43,7 +43,7 @@ export function displayTime(time: string): string {
   if (!time) return "[Starting time to be confirmed]";
   const [hour, minute] = time.split(":");
   const h = Number(hour);
-  return `${h % 12 || 12}:${minute ?? "00"} ${h >= 12 ? "PM" : "AM"} PKT`;
+  return `${h % 12 || 12}:${minute ?? "00"} ${h >= 12 ? "PM" : "AM"}`;
 }
 export function eventShareUrl(event: WeddingEvent, invitationUrl: string): string {
   const text = [
