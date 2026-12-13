@@ -810,3 +810,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-dua-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 150px; margin: 22px auto 14px; color: var(--gold); }
 .footer-dua-divider span { flex: 1; height: 1px; background: currentColor; opacity: .5; }
 .footer-dua-divider i { font-style: normal; font-size: 9px; }
+
+/* Baraat: Bismillah removed, so the content sits a little lower in the arch */
+.event-section.event-baraat { padding-top: 126px; }
