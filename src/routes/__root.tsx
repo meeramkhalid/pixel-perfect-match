@@ -81,6 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "color-scheme", content: "light" },
+      { name: "supported-color-schemes", content: "light" },
+      { name: "darkreader-lock" },
       { title: "Hassan & Anaya — A Celebration of Two Families" },
       { name: "description", content: "A heartfelt invitation to celebrate the wedding of Muhammad Hassan and Anaya Khalid." },
       { property: "og:title", content: "Hassan & Anaya — Wedding Invitation" },
