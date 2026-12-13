@@ -101,6 +101,7 @@ function Index() {
             <div className="couple-ampersand">&</div>
             <h2 className="couple-name">Anaya Khalid</h2>
             <WeddingOrnament />
+            <p className="scroll-label">Scroll down</p>
             <Button variant="stationery" size="icon" className="scroll-cue" aria-label="View the wedding celebrations" onClick={() => goTo("celebrations")}><ArrowDown strokeWidth={1} /></Button>
           </div>
         </section>
