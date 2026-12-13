@@ -116,7 +116,6 @@ function Index() {
         </section>
       </main>
       <footer className="wedding-footer">
-        <div className="footer-dua"><p className="footer-dua-ar" lang="ar" dir="rtl">بَارَكَ اللّٰهُ لَكَ وَبَارَكَ عَلَيْكَ<br />وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p className="footer-dua-en">May Allah bless you, shower His blessings upon you, and unite you both in goodness.</p><div className="footer-dua-divider" aria-hidden="true"><span /><i>◆</i><span /></div></div>
         <Heart className="mx-auto size-4 text-gold" strokeWidth={1} />
         <h2>With love & duas</h2>
         <p>Mr. & Mrs. Khalid Mehmood & family</p>
