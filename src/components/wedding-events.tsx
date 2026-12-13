@@ -62,7 +62,6 @@ export function WeddingEvents({ events, onChange }: { events: WeddingEvent[]; on
             </> : <WalimaDecoration />}
             {canEdit && <Button variant="event" size="icon" className="event-edit" aria-label={`Edit ${event.title} details`} title={`Edit ${event.title} details`} onClick={() => setEditing({ ...event })}><Pencil /></Button>}
             <div className="event-panel-content">
-              {event.id === "baraat" && <p className="event-bismillah arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>}
               <p className="eyebrow event-kicker">{event.id === "baraat" ? "An evening of love & togetherness" : "A gathering of joy & blessings"}</p>
               <p className="urdu" lang="ur" dir="rtl">{event.id === "baraat" ? "بارات" : "ولیمہ"}</p>
               <h3 id={`${event.id}-title`}>{event.title}</h3>
