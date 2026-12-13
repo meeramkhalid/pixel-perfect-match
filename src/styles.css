@@ -813,3 +813,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Baraat: Bismillah removed, so the content sits a little lower in the arch */
 .event-section.event-baraat { padding-top: 126px; }
+
+/* Scroll-down arrow: bigger, bolder and gently bouncing */
+@keyframes cue-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+.scroll-cue svg { width: 30px; height: 30px; stroke-width: 2.2px; }
+.scroll-cue { animation: cue-bounce 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
